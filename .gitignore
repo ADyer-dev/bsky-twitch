@@ -1,0 +1,23 @@
+# Claude AI Assistant
+.claude/
+
+# Build outputs
+bin/
+obj/
+out/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Logs
+*.log
+
+# Environment and secrets
+appsettings.Development.json
+*.env
+
+# Frontend build artifacts
+node_modules/
+dist/
