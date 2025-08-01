@@ -1,6 +1,0 @@
-@BskyTwitchApi_HostAddress = http://localhost:5097
-
-GET {{BskyTwitchApi_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
