@@ -14,9 +14,19 @@ if (window.Twitch && window.Twitch.ext && !isLocalDevelopment) {
   window.Twitch.ext.onAuthorized(function(authorization) {
     auth = authorization;
     console.log('config page authorized');
-    
+
     // load existing configuration if available
     loadExistingConfig();
+  });
+
+  // twitch never injects the --color-* tokens styles.css relies on - it only
+  // reports the active theme through onContext(). mirror that onto a
+  // data-theme attribute so styles.css can pick the matching palette instead
+  // of guessing from the OS-level prefers-color-scheme media query.
+  window.Twitch.ext.onContext(function(context) {
+    if (context && context.theme) {
+      document.documentElement.setAttribute('data-theme', context.theme);
+    }
   });
 } else {
   // fallback for local testing - initialize immediately

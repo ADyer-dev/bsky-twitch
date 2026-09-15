@@ -1,3 +1,55 @@
+/* color tokens used throughout this file.
+   twitch does not inject any --color-* custom properties into extension
+   iframes - the helper script (twitch-ext.min.js) only exposes theme info
+   via Twitch.ext.onContext(), it never defines css variables itself. these
+   were previously referenced with no definition anywhere, so every
+   background/text/border declaration below fell back to its css-initial
+   value (usually transparent) - on the config page this made the save/test
+   buttons render as white text with no fill, i.e. invisible. define light
+   values here and darker overrides for prefers-color-scheme so the page is
+   readable with or without a live Twitch.ext.onContext theme callback. */
+:root {
+  --color-background-base: #ffffff;
+  --color-background-alt: #f2f2f2;
+  --color-background-input: #ffffff;
+  --color-text-base: #0e0e10;
+  --color-border-base: #d6d6d6;
+  --color-accent: #9147ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background-base: #18181b;
+    --color-background-alt: #1f1f23;
+    --color-background-input: #26262c;
+    --color-text-base: #efeff1;
+    --color-border-base: #3a3a3d;
+    --color-accent: #a970ff;
+  }
+}
+
+/* when running as a real twitch extension, config.js listens for
+   Twitch.ext.onContext() and stamps the broadcaster's actual extension
+   theme here, which should win over the OS-level prefers-color-scheme
+   guess above. */
+:root[data-theme="dark"] {
+  --color-background-base: #18181b;
+  --color-background-alt: #1f1f23;
+  --color-background-input: #26262c;
+  --color-text-base: #efeff1;
+  --color-border-base: #3a3a3d;
+  --color-accent: #a970ff;
+}
+
+:root[data-theme="light"] {
+  --color-background-base: #ffffff;
+  --color-background-alt: #f2f2f2;
+  --color-background-input: #ffffff;
+  --color-text-base: #0e0e10;
+  --color-border-base: #d6d6d6;
+  --color-accent: #9147ff;
+}
+
 /* twitch extension panel styling - max width 318px */
 body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif;
