@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- twitch requires the helper to be the first script on every extension page -->
+    <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bluesky Feed Settings</title>
+    <script type="module" src="/src/config.ts"></script>
+  </head>
+  <body class="config">
+    <form id="config-form" class="config-form" novalidate>
+      <h1>Bluesky Feed settings</h1>
+      <p class="lede">Show your latest Bluesky posts in a panel under your stream.</p>
+
+      <label for="bluesky-handle">Bluesky handle</label>
+      <input
+        id="bluesky-handle"
+        name="handle"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="yourname.bsky.social"
+        aria-describedby="handle-help"
+      />
+      <small id="handle-help">With or without the @. A bare name like "yourname" becomes yourname.bsky.social.</small>
+
+      <label class="checkbox">
+        <input id="show-reposts" name="showReposts" type="checkbox" checked />
+        Include my reposts
+      </label>
+
+      <div class="actions">
+        <button id="test-config" type="button" class="secondary" disabled>Preview</button>
+        <button id="save-config" type="submit" disabled>Save</button>
+      </div>
+
+      <p id="config-status" class="status" role="status" aria-live="polite" hidden></p>
+      <section id="preview" class="feed preview" aria-label="Preview"></section>
+    </form>
+  </body>
+</html>

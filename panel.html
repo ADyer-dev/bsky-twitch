@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- twitch requires the helper to be the first script on every extension page -->
+    <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bluesky Feed</title>
+    <script type="module" src="/src/panel.ts"></script>
+  </head>
+  <body class="panel">
+    <header class="panel-header">
+      <svg class="bsky-logo" viewBox="0 0 600 530" aria-hidden="true">
+        <path d="M135.7 44.3C202.4 94.4 274.1 196 300 249.6c25.9-53.6 97.6-155.2 164.3-205.3C512.4 8.2 590.4-19.7 590.4 69.2c0 17.8-10.2 149.2-16.2 170.5-20.8 74.2-96.4 93.1-163.8 81.7 117.7 20 147.6 86.3 83 152.6C370.6 600.1 317.4 442.7 303.8 402.6c-2.5-7.4-3.7-10.8-3.7-7.9 0-2.9-1.2.5-3.7 7.9-13.6 40.1-66.8 197.5-189.6 71.4-64.6-66.3-34.7-132.6 83-152.6-67.4 11.4-143-7.5-163.8-81.7C20.1 218.4 9.9 87 9.9 69.2 9.9-19.7 87.9 8.2 135.7 44.3z" />
+      </svg>
+      <h1>Latest on Bluesky</h1>
+    </header>
+    <p id="status" class="status info" role="status" aria-live="polite">Loading posts...</p>
+    <main id="feed" class="feed" aria-label="Bluesky posts"></main>
+  </body>
+</html>

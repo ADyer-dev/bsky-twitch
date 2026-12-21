@@ -1,7 +1,0 @@
-{
-  "functions": {
-    "api/bluesky.js": {
-      "runtime": "nodejs18.x"
-    }
-  }
-}

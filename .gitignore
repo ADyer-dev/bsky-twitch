@@ -21,3 +21,7 @@ appsettings.Development.json
 # Frontend build artifacts
 node_modules/
 dist/
+
+# release zips
+release/
+.entire/

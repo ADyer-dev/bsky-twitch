@@ -1,0 +1,385 @@
+/* bsky-twitch styles. twitch reports light/dark through onContext and
+   twitch-env.ts mirrors it onto :root[data-theme]; prefers-color-scheme is
+   only the fallback for standalone development. */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  --border: #dfe2e6;
+  --text: #0f1419;
+  --muted: #5b6670;
+  --accent: #0a7aff;
+  --accent-text: #ffffff;
+  --danger: #c4302b;
+  --success: #1f7a45;
+  --radius: 10px;
+  --space: 12px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #18181b;
+    --surface: #222227;
+    --border: #34343a;
+    --text: #efeff1;
+    --muted: #a1a1aa;
+    --accent: #3b9bff;
+    --accent-text: #08111c;
+    --danger: #ff6b66;
+    --success: #4cc985;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #18181b;
+  --surface: #222227;
+  --border: #34343a;
+  --text: #efeff1;
+  --muted: #a1a1aa;
+  --accent: #3b9bff;
+  --accent-text: #08111c;
+  --danger: #ff6b66;
+  --success: #4cc985;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- panel (twitch panels are 318px wide, at most 496px tall) ---------- */
+
+body.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 496px;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px var(--space);
+  border-bottom: 1px solid var(--border);
+}
+
+.bsky-logo {
+  width: 20px;
+  height: 18px;
+  fill: var(--accent);
+  flex: none;
+}
+
+body.panel .feed {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- post cards ---------- */
+
+.post {
+  padding: var(--space);
+  border-bottom: 1px solid var(--border);
+}
+
+.post:last-child {
+  border-bottom: 0;
+}
+
+.repost-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-header {
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.avatar-fallback {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.display-name,
+.handle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display-name {
+  font-weight: 700;
+}
+
+.handle,
+.post-time {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-text {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.post-images {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.post-images.count-2,
+.post-images.count-3,
+.post-images.count-4 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.post-images img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.post-images.count-1 img {
+  aspect-ratio: auto;
+  max-height: 220px;
+}
+
+.link-card {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-card:hover,
+.link-card:focus-visible {
+  background: var(--surface);
+}
+
+.link-title {
+  font-weight: 600;
+}
+
+.link-host {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.post-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-link {
+  margin-left: auto;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.post-link:hover,
+.post-link:focus-visible {
+  text-decoration: underline;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px var(--space);
+  color: var(--muted);
+}
+
+/* ---------- status line ---------- */
+
+.status {
+  margin: 0;
+  padding: 10px var(--space);
+  font-size: 13px;
+}
+
+.status.info {
+  color: var(--muted);
+}
+
+.status.success {
+  color: var(--success);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+/* ---------- config page ---------- */
+
+.config-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 460px;
+  padding: 20px;
+}
+
+.lede {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+label {
+  font-weight: 600;
+}
+
+input[type='text'] {
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+small {
+  color: var(--muted);
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.config-form .status {
+  padding: 8px 0 0;
+}
+
+.preview {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.preview:empty {
+  display: none;
+}
+
+/* ---------- accessibility ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: currentColor;
+    --muted: var(--text);
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>bsky-twitch demo</title>
+    <!-- dev/demo only: not part of the twitch zip. both frames share localStorage,
+         so saving in the config frame updates the panel frame through storage events -->
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0e0e10;
+        color: #efeff1;
+        font: 14px/1.4 Inter, system-ui, sans-serif;
+      }
+      .stage {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      figure {
+        margin: 0;
+      }
+      figcaption {
+        margin-bottom: 8px;
+        color: #adadb8;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      iframe {
+        display: block;
+        border: 1px solid #2f2f35;
+        border-radius: 6px;
+        background: #18181b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <figure>
+        <figcaption>Broadcaster settings</figcaption>
+        <iframe src="./config.html" width="500" height="496" title="Config view"></iframe>
+      </figure>
+      <figure>
+        <figcaption>Viewer panel (318 x 496)</figcaption>
+        <iframe src="./panel.html" width="318" height="496" title="Panel view"></iframe>
+      </figure>
+    </div>
+  </body>
+</html>
