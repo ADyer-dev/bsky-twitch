@@ -30,7 +30,7 @@ Setting Required Configurations to `1` keeps the panel hidden until the broadcas
 - [ ] At least one screenshot, 4:3 (crop from `demo.html`)
 - [ ] Summary and description text
 - [ ] Privacy policy URL: link to `PRIVACY.md` on GitHub (repo must be public)
-- [ ] Terms of service URL
+- [ ] Terms of service URL: link to `TERMS.md` on GitHub (repo must be public)
 - [ ] Support email or URL
 - [ ] Review notes: a test channel with the panel installed and a handle that has recent image posts
 
