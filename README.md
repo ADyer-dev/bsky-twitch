@@ -94,3 +94,7 @@ src/panel.ts, config.ts   entry points: wiring only
 src/lib/                  logic, one concern per file, each with a .test.ts
 scripts/package-zip.mjs   builds the hosted-test zip
 ```
+
+## License
+
+[MIT](LICENSE)
