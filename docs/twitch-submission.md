@@ -25,9 +25,9 @@ Setting Required Configurations to `1` keeps the panel hidden until the broadcas
 
 ## Assets to prepare
 
-- [ ] Logo: 100 x 100 PNG
-- [ ] Discovery image: 300 x 200 PNG
-- [ ] At least one screenshot, 4:3 (crop from `demo.html`)
+- [ ] Logo: `docs/listing/logo-100x100.png`
+- [ ] Discovery image: `docs/listing/discovery-300x200.png`
+- [ ] Screenshots, 1024 x 768 minimum, 4:3: `docs/listing/screenshot-*.png`
 - [ ] Summary and description text
 - [ ] Privacy policy URL: link to `PRIVACY.md` on GitHub (repo must be public)
 - [ ] Terms of service URL: link to `TERMS.md` on GitHub (repo must be public)
